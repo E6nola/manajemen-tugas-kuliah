@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manajemen Tugas Kuliah — Academic Task &amp; Deadline Tracker</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d4ed8'/%3E%3Ctext x='8' y='22' font-size='18' font-family='sans-serif' fill='%23ffffff'%3ET%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="container app-header__inner">
+      <div class="brand">
+        <div class="brand__badge">SIM AKADEMIK</div>
+        <div>
+          <h1>Manajemen Tugas Kuliah</h1>
+          <p class="brand__sub">Static Live Demo · Terinspirasi dari arsitektur PHP/MySQL <span class="mono">dashboard.php</span></p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--ghost" id="exportCsvBtn">Ekspor CSV</button>
+        <button type="button" class="btn btn--ghost" id="resetDemoBtn">Reset Demo Data</button>
+        <button type="button" class="btn btn--primary" id="openTaskModalBtn">+ Tambah Tugas</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container app-main">
+    <section class="kpi-grid" aria-label="Ringkasan Progres Akademik">
+      <article class="kpi-card">
+        <span class="kpi-card__label">Total Tugas</span>
+        <strong class="kpi-card__value" id="kpiTotal">0</strong>
+        <span class="kpi-card__note" id="kpiActiveCount">0 masih aktif</span>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-card__label">Tingkat Penyelesaian</span>
+        <strong class="kpi-card__value" id="kpiCompletionRate">0%</strong>
+        <div class="progress-track" aria-hidden="true">
+          <div class="progress-fill" id="kpiProgressBar" style="width:0%"></div>
+        </div>
+      </article>
+
+      <article class="kpi-card">
+        <span class="kpi-card__label">Sedang Dikerjakan</span>
+        <strong class="kpi-card__value" id="kpiInProgress">0</strong>
+        <span class="kpi-card__note">Fokus sprint minggu ini</span>
+      </article>
+
+      <article class="kpi-card kpi-card--alert">
+        <span class="kpi-card__label">Mendesak (&le; 3 Hari / Lewat)</span>
+        <strong class="kpi-card__value" id="kpiUrgent">0</strong>
+        <span class="kpi-card__note">Belum selesai mendekati tenggat</span>
+      </article>
+    </section>
+
+    <section class="toolbar-card" aria-label="Kontrol Tampilan dan Filter">
+      <div class="view-toggle" role="group" aria-label="Mode Tampilan">
+        <button type="button" class="toggle-btn is-active" id="viewKanbanBtn" data-view="kanban">Kanban Board</button>
+        <button type="button" class="toggle-btn" id="viewTableBtn" data-view="table">List / Tabel</button>
+      </div>
+
+      <div class="filters-row">
+        <label class="filter-field" for="courseFilter">
+          <span>Mata Kuliah</span>
+          <select id="courseFilter">
+            <option value="All">Semua Mata Kuliah</option>
+          </select>
+        </label>
+
+        <label class="filter-field" for="priorityFilter">
+          <span>Prioritas</span>
+          <select id="priorityFilter">
+            <option value="All">Semua Prioritas</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+        </label>
+
+        <label class="filter-field filter-field--search" for="taskSearch">
+          <span>Cari</span>
+          <input type="search" id="taskSearch" placeholder="Cari judul atau catatan tugas...">
+        </label>
+      </div>
+    </section>
+
+    <section id="kanbanView" class="kanban-board" aria-label="Papan Kanban Tugas">
+      <div class="kanban-col" data-status="To Do">
+        <div class="kanban-col__head">
+          <h2>To Do</h2>
+          <span class="col-count mono" id="countTodo">0</span>
+        </div>
+        <div class="kanban-list" id="colTodo"></div>
+      </div>
+
+      <div class="kanban-col" data-status="In Progress">
+        <div class="kanban-col__head">
+          <h2>In Progress</h2>
+          <span class="col-count mono" id="countInProgress">0</span>
+        </div>
+        <div class="kanban-list" id="colInProgress"></div>
+      </div>
+
+      <div class="kanban-col" data-status="Done">
+        <div class="kanban-col__head">
+          <h2>Done</h2>
+          <span class="col-count mono" id="countDone">0</span>
+        </div>
+        <div class="kanban-list" id="colDone"></div>
+      </div>
+    </section>
+
+    <section id="tableView" class="table-card hidden" aria-label="Tabel Daftar Tugas">
+      <div class="table-scroll">
+        <table class="task-table">
+          <thead>
+            <tr>
+              <th>Judul Tugas</th>
+              <th>Mata Kuliah</th>
+              <th>Prioritas</th>
+              <th>Deadline</th>
+              <th>Status</th>
+              <th>Aksi</th>
+            </tr>
+          </thead>
+          <tbody id="taskTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="analytics-grid" aria-label="Grafik Beban Mata Kuliah dan Informasi Backend">
+      <article class="panel-card">
+        <div class="panel-card__head">
+          <div>
+            <h2>Beban Tugas per Mata Kuliah</h2>
+            <p>Distribusi tugas aktif vs selesai (SVG inline)</p>
+          </div>
+          <div class="legend-row mono">
+            <span><i class="dot dot--active"></i>Aktif</span>
+            <span><i class="dot dot--done"></i>Selesai</span>
+          </div>
+        </div>
+        <div id="courseChartContainer" class="chart-wrap"></div>
+      </article>
+
+      <article class="panel-card">
+        <div class="panel-card__head">
+          <div>
+            <h2>Arsitektur PHP &amp; MySQL</h2>
+            <p>Berkas backend asli tetap tersedia pada repositori ini</p>
+          </div>
+        </div>
+        <ul class="arch-list">
+          <li><span class="mono">index.php / login.php</span> — Autentikasi sesi mahasiswa berbasis NIM</li>
+          <li><span class="mono">dashboard.php</span> — Daftar tugas &amp; modal detail deskripsi</li>
+          <li><span class="mono">tambah_tugas.php</span> — Input tugas baru ke tabel MySQL</li>
+          <li><span class="mono">edit_tugas.php / hapus_tugas.php</span> — Pembaruan &amp; penghapusan record</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="container app-footer__inner">
+      <span>Manajemen Tugas Kuliah · Static Live Demo (<span class="mono">localStorage</span>)</span>
+      <span class="mono">PHP + MySQL Backend Reference Intact</span>
+    </div>
+  </footer>
+
+  <!-- Add / Edit Task Modal -->
+  <div class="modal-backdrop hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
+    <div class="modal-box">
+      <div class="modal-box__head">
+        <h2 id="taskModalTitle">Tambah Tugas Baru</h2>
+        <button type="button" class="close-btn" id="closeTaskModalBtn" aria-label="Tutup modal">&times;</button>
+      </div>
+
+      <form id="taskForm" class="task-form">
+        <input type="hidden" id="taskId">
+
+        <label class="field">
+          <span>Judul Tugas</span>
+          <input type="text" id="taskTitle" placeholder="Contoh: Perancangan ERD Sistem Inventaris" required>
+        </label>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Mata Kuliah</span>
+            <input type="text" id="taskCourse" placeholder="Basis Data Lanjut" required>
+          </label>
+
+          <label class="field">
+            <span>Deadline</span>
+            <input type="date" id="taskDeadline" required>
+          </label>
+        </div>
+
+        <div class="field-row">
+          <label class="field">
+            <span>Prioritas</span>
+            <select id="taskPriority">
+              <option value="High">High</option>
+              <option value="Medium" selected>Medium</option>
+              <option value="Low">Low</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Status</span>
+            <select id="taskStatus">
+              <option value="To Do">To Do</option>
+              <option value="In Progress">In Progress</option>
+              <option value="Done">Done</option>
+            </select>
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Deskripsi / Catatan</span>
+          <textarea id="taskDesc" rows="3" placeholder="Ketentuan pengumpulan, format file, atau tautan Kulino..."></textarea>
+        </label>
+
+        <div class="modal-box__foot">
+          <button type="button" class="btn btn--ghost" id="cancelTaskBtn">Batal</button>
+          <button type="submit" class="btn btn--primary">Simpan Tugas</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="demo.js"></script>
+</body>
+</html>
