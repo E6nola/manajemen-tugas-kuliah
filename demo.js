@@ -51,7 +51,7 @@ function buildSeedTasks() {
       title: 'Visualisasi Statistik Nilai & Uji Hipotesis',
       course: 'Statistika Terapan',
       priority: 'Low',
-      deadline: relativeIsoDate(8),
+      deadline: relativeIsoDate(4),
       status: 'In Progress',
       description: 'Hitung uji-t dua sampel berpasangan dan siapkan grafik batang per kelas.'
     },
@@ -74,6 +74,8 @@ const state = {
   view: 'kanban',
   courseFilter: 'All',
   priorityFilter: 'All',
+  selectedDate: null,
+  urgentOnly: false,
   search: ''
 };
 
@@ -132,7 +134,7 @@ function getDeadlineBadge(deadlineStr, status) {
     return { label: `Terlambat ${Math.abs(diffDays)}h`, tone: 'overdue', urgent: true };
   }
   if (diffDays === 0) {
-    return { label: 'Hari Ini!', tone: 'urgent', urgent: true };
+    return { label: 'Hari Ini', tone: 'urgent', urgent: true };
   }
   if (diffDays === 1) {
     return { label: 'Besok (H-1)', tone: 'urgent', urgent: true };
@@ -148,9 +150,11 @@ function getFilteredTasks() {
   return state.tasks.filter((task) => {
     const matchCourse = state.courseFilter === 'All' || task.course === state.courseFilter;
     const matchPriority = state.priorityFilter === 'All' || task.priority === state.priorityFilter;
+    const matchDate = !state.selectedDate || task.deadline === state.selectedDate;
+    const matchUrgent = !state.urgentOnly || getDeadlineBadge(task.deadline, task.status).urgent;
     const matchSearch =
       !q || `${task.title} ${task.course} ${task.description}`.toLowerCase().includes(q);
-    return matchCourse && matchPriority && matchSearch;
+    return matchCourse && matchPriority && matchDate && matchUrgent && matchSearch;
   });
 }
 
@@ -177,11 +181,92 @@ function renderKPIs() {
   const pct = total ? Math.round((done / total) * 100) : 0;
 
   document.getElementById('kpiTotal').textContent = String(total);
-  document.getElementById('kpiActiveCount').textContent = `${total - done} tugas aktif`;
+  document.getElementById('kpiActiveCount').textContent = `${total - done} aktif`;
   document.getElementById('kpiCompletionRate').textContent = `${pct}%`;
   document.getElementById('kpiProgressBar').style.width = `${pct}%`;
   document.getElementById('kpiInProgress').textContent = String(inProgress);
   document.getElementById('kpiUrgent').textContent = String(urgent);
+
+  const ring = document.getElementById('kpiRingCircle');
+  if (ring) {
+    const circ = 2 * Math.PI * 50;
+    ring.style.strokeDasharray = circ.toFixed(2);
+    ring.style.strokeDashoffset = (circ * (1 - pct / 100)).toFixed(2);
+  }
+
+  const headline = document.getElementById('heroHeadline');
+  if (headline) {
+    if (pct === 100 && total > 0) headline.textContent = 'Semua tugas minggu ini tuntas';
+    else if (urgent > 0) headline.textContent = `${urgent} tugas mendekati tenggat`;
+    else headline.textContent = 'Progres kuliah berjalan stabil';
+  }
+
+  const urgentBtn = document.getElementById('focusUrgentBtn');
+  if (urgentBtn) {
+    urgentBtn.textContent = state.urgentOnly ? 'Tampilkan Semua Tugas' : 'Lihat Tugas Mendesak';
+  }
+}
+
+function renderWeekStrip() {
+  const strip = document.getElementById('weekStrip');
+  const monthLabel = document.getElementById('calendarMonthLabel');
+  const clearBtn = document.getElementById('clearDayFilterBtn');
+  const callout = document.getElementById('upcomingCallout');
+  if (!strip) return;
+
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+  const monthFmt = today.toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+  if (monthLabel) monthLabel.textContent = monthFmt;
+  if (clearBtn) clearBtn.classList.toggle('hidden', !state.selectedDate);
+
+  const dowNames = ['Min', 'Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab'];
+  const dueSet = new Set(state.tasks.filter((t) => t.status !== 'Done').map((t) => t.deadline));
+  const todayIso = relativeIsoDate(0);
+
+  let html = '';
+  for (let offset = -1; offset <= 5; offset++) {
+    const iso = relativeIsoDate(offset);
+    const d = new Date(`${iso}T00:00:00`);
+    const isToday = iso === todayIso;
+    const isSelected = state.selectedDate === iso;
+    const hasDue = dueSet.has(iso);
+    html += `
+      <button type="button"
+        class="day-pill ${isToday ? 'is-today' : ''} ${isSelected ? 'is-selected' : ''} ${hasDue ? 'has-due' : ''}"
+        data-date-filter="${iso}"
+        aria-pressed="${isSelected ? 'true' : 'false'}">
+        <span class="day-pill__dow">${dowNames[d.getDay()]}</span>
+        <span class="day-pill__num">${d.getDate()}</span>
+        <span class="day-pill__dot" aria-hidden="true"></span>
+      </button>
+    `;
+  }
+  strip.innerHTML = html;
+
+  if (callout) {
+    const activeSorted = state.tasks
+      .filter((t) => t.status !== 'Done')
+      .sort((a, b) => a.deadline.localeCompare(b.deadline));
+    if (activeSorted.length) {
+      const next = activeSorted[0];
+      const badge = getDeadlineBadge(next.deadline, next.status);
+      callout.innerHTML = `
+        <div>
+          <strong>Tenggat Terdekat: ${escapeHTML(next.title)}</strong>
+          <span>${escapeHTML(next.course)} · ${escapeHTML(next.deadline)}</span>
+        </div>
+        <span class="urgency-pill urgency-pill--${badge.tone}">${escapeHTML(badge.label)}</span>
+      `;
+    } else {
+      callout.innerHTML = `
+        <div>
+          <strong>Tidak ada tenggat aktif</strong>
+          <span>Semua daftar tugas sudah selesai dikerjakan.</span>
+        </div>
+      `;
+    }
+  }
 }
 
 function renderKanban(tasks) {
@@ -200,9 +285,10 @@ function renderKanban(tasks) {
     const col = buckets[task.status] || buckets['To Do'];
     counts[task.status] = (counts[task.status] || 0) + 1;
     const badge = getDeadlineBadge(task.deadline, task.status);
+    const isWarm = badge.urgent && task.status !== 'Done';
 
     const card = document.createElement('article');
-    card.className = 'task-card';
+    card.className = `task-card${isWarm ? ' task-card--warm' : ''}`;
     card.innerHTML = `
       <div class="task-card__top">
         <span class="course-chip">${escapeHTML(task.course)}</span>
@@ -243,7 +329,7 @@ function renderKanban(tasks) {
 function renderTable(tasks) {
   const tbody = document.getElementById('taskTableBody');
   if (tasks.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#64748b;padding:1.5rem;">Tidak ada tugas yang cocok dengan filter.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="6" style="text-align:center;color:#5a6d75;padding:1.5rem;">Tidak ada tugas yang cocok dengan filter.</td></tr>';
     return;
   }
   tbody.innerHTML = tasks
@@ -253,7 +339,7 @@ function renderTable(tasks) {
         <tr>
           <td>
             <strong>${escapeHTML(task.title)}</strong>
-            <div style="font-size:0.78rem;color:#64748b;">${escapeHTML(task.description || '')}</div>
+            <div style="font-size:0.78rem;color:#5a6d75;">${escapeHTML(task.description || '')}</div>
           </td>
           <td><span class="course-chip">${escapeHTML(task.course)}</span></td>
           <td><span class="priority-pill priority-pill--${escapeHTML(task.priority)}">${escapeHTML(task.priority)}</span></td>
@@ -292,32 +378,32 @@ function renderCourseChart() {
 
   const entries = Array.from(map.entries());
   if (entries.length === 0) {
-    container.innerHTML = '<p style="color:#64748b;font-size:0.85rem;">Belum ada data mata kuliah untuk digrafikkan.</p>';
+    container.innerHTML = '<p style="color:#5a6d75;font-size:0.85rem;">Belum ada data mata kuliah untuk digrafikkan.</p>';
     return;
   }
 
   const maxTotal = Math.max(1, ...entries.map(([, v]) => v.active + v.done));
-  const rowH = 34;
+  const rowH = 36;
   const width = 560;
-  const height = entries.length * rowH + 16;
-  const labelW = 180;
-  const barAreaW = width - labelW - 56;
+  const height = entries.length * rowH + 14;
+  const labelW = 190;
+  const barAreaW = width - labelW - 48;
 
   const bars = entries
     .map(([course, counts], i) => {
-      const y = i * rowH + 8;
+      const y = i * rowH + 6;
       const total = counts.active + counts.done;
       const activeW = Math.round((counts.active / maxTotal) * barAreaW);
       const doneW = Math.round((counts.done / maxTotal) * barAreaW);
-      const shortCourse = course.length > 22 ? course.slice(0, 20) + '…' : course;
+      const shortCourse = course.length > 23 ? course.slice(0, 21) + '…' : course;
 
       return `
         <g transform="translate(0, ${y})">
-          <text x="0" y="16" fill="#0f172a" font-size="12" font-family="Plus Jakarta Sans, sans-serif">${escapeHTML(shortCourse)}</text>
-          <rect x="${labelW}" y="4" width="${barAreaW}" height="16" rx="4" fill="#eef2f6"/>
-          <rect x="${labelW}" y="4" width="${activeW}" height="16" rx="4" fill="#1d4ed8"/>
-          <rect x="${labelW + activeW}" y="4" width="${doneW}" height="16" rx="4" fill="#15803d"/>
-          <text x="${labelW + barAreaW + 10}" y="16" fill="#475569" font-size="11" font-family="IBM Plex Mono, monospace">${total}</text>
+          <text x="0" y="16" fill="#152730" font-size="12" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">${escapeHTML(shortCourse)}</text>
+          <rect x="${labelW}" y="5" width="${barAreaW}" height="14" rx="7" fill="#eceee9"/>
+          ${activeW > 0 ? `<rect x="${labelW}" y="5" width="${activeW}" height="14" rx="7" fill="#164251"/>` : ''}
+          ${doneW > 0 ? `<rect x="${labelW + activeW}" y="5" width="${doneW}" height="14" rx="7" fill="#f5a64b"/>` : ''}
+          <text x="${labelW + barAreaW + 12}" y="16" fill="#5a6d75" font-size="11.5" font-weight="600" font-family="IBM Plex Mono, monospace">${total}</text>
         </g>
       `;
     })
@@ -329,6 +415,7 @@ function renderCourseChart() {
 function renderAll() {
   syncCourseFilterOptions();
   renderKPIs();
+  renderWeekStrip();
   const filtered = getFilteredTasks();
   renderKanban(filtered);
   renderTable(filtered);
@@ -398,6 +485,16 @@ function initEvents() {
     renderAll();
   });
 
+  document.getElementById('focusUrgentBtn').addEventListener('click', () => {
+    state.urgentOnly = !state.urgentOnly;
+    renderAll();
+  });
+
+  document.getElementById('clearDayFilterBtn').addEventListener('click', () => {
+    state.selectedDate = null;
+    renderAll();
+  });
+
   document.getElementById('openTaskModalBtn').addEventListener('click', () => openTaskModal());
   document.getElementById('closeTaskModalBtn').addEventListener('click', closeTaskModal);
   document.getElementById('cancelTaskBtn').addEventListener('click', closeTaskModal);
@@ -444,6 +541,14 @@ function initEvents() {
   });
 
   document.addEventListener('click', (e) => {
+    const dayBtn = e.target.closest('[data-date-filter]');
+    if (dayBtn) {
+      const iso = dayBtn.dataset.dateFilter;
+      state.selectedDate = state.selectedDate === iso ? null : iso;
+      renderAll();
+      return;
+    }
+
     const editBtn = e.target.closest('[data-edit-id]');
     if (editBtn) {
       const task = state.tasks.find((t) => t.id === editBtn.dataset.editId);
@@ -463,9 +568,11 @@ function initEvents() {
 
   document.getElementById('resetDemoBtn').addEventListener('click', () => {
     state.tasks = buildSeedTasks();
+    state.selectedDate = null;
+    state.urgentOnly = false;
     saveTasks(state.tasks);
     renderAll();
-    showToast('Data demo berhasil direset.');
+    showToast('Data berhasil dikembalikan ke bawaan.');
   });
 
   document.getElementById('exportCsvBtn').addEventListener('click', exportCSV);
