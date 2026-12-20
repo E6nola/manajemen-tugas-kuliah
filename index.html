@@ -3,263 +3,383 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Manajemen Tugas Kuliah — Planner &amp; Deadline Tracker</title>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23164251'/%3E%3Ccircle cx='16' cy='16' r='7' fill='none' stroke='%23F5A64B' stroke-width='3' stroke-dasharray='32 14'/%3E%3C/svg%3E">
+  <title>Manajemen Tugas Kuliah: Pelacak Tenggat &amp; Progres Semester</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%230A0A0A'/%3E%3Ccircle cx='16' cy='16' r='8' fill='%23F8D028'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
-  <div class="page-wrap">
-    <header class="topbar">
-      <div class="topbar__title">
-        <h1>Manajemen <span class="accent-word">Tugas Kuliah</span></h1>
-        <p class="topbar__sub">Kelola tenggat mata kuliah, prioritas pengerjaan, dan progres semester dalam satu papan kerja.</p>
-      </div>
-      <div class="topbar__actions">
-        <button type="button" class="btn btn--soft" id="exportCsvBtn">Ekspor CSV</button>
-        <button type="button" class="btn btn--soft" id="resetDemoBtn">Reset</button>
-        <button type="button" class="btn btn--apricot" id="openTaskModalBtn">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
-            <path d="M12 5v14M5 12h14" stroke-linecap="round"></path>
-          </svg>
-          Tambah Tugas
+  <a class="skip-link" href="#taskLedgerSection">Langsung ke daftar tugas</a>
+
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="brand-mark" href="#mainContent">
+        P<span class="sr-only">O</span><span class="brand-mark__solar-o" aria-hidden="true"></span>RTAL TUGAS
+      </a>
+
+      <nav class="brand-nav" aria-label="Utilitas papan tugas">
+        <button type="button" class="nav-action nav-action--outlined" id="exportCsvBtn" aria-label="Ekspor CSV">
+          <span class="label-full">Ekspor CSV</span>
+          <span class="label-short" aria-hidden="true">CSV</span>
         </button>
-      </div>
-    </header>
-
-    <section class="hero-planner" aria-label="Ringkasan Progres dan Jadwal Mingguan">
-      <article class="progress-hero">
-        <div class="progress-hero__copy">
-          <h2 id="heroHeadline">Target minggu ini terus bergerak</h2>
-          <p id="heroSub">Pantau tugas aktif dan selesaikan tenggat terdekat sebelum terlambat.</p>
-          <div class="hero-inline-stats">
-            <div class="hero-stat">
-              <strong id="kpiTotal">0</strong>
-              <span id="kpiActiveCount">0 aktif</span>
-            </div>
-            <div class="hero-stat">
-              <strong id="kpiInProgress">0</strong>
-              <span>Dikerjakan</span>
-            </div>
-            <div class="hero-stat hero-stat--warn">
-              <strong id="kpiUrgent">0</strong>
-              <span>Mendesak</span>
-            </div>
-          </div>
-          <div class="hero-cta-row">
-            <button type="button" class="btn btn--apricot btn--sm" id="focusUrgentBtn">Lihat Tugas Mendesak</button>
-          </div>
-        </div>
-
-        <div class="progress-ring-box" aria-label="Tingkat Penyelesaian">
-          <svg class="progress-ring" viewBox="0 0 128 128" role="img" aria-label="Persentase selesai">
-            <circle class="ring-track" cx="64" cy="64" r="50"></circle>
-            <circle class="ring-fill" id="kpiRingCircle" cx="64" cy="64" r="50"></circle>
+        <button type="button" class="nav-action" id="resetDemoBtn" aria-label="Reset Data">
+          <span class="label-full">Reset Data</span>
+          <span class="label-short" aria-hidden="true">Reset</span>
+        </button>
+        <a href="#composerSection" class="nav-action nav-action--jump" id="jumpComposerBtn" aria-label="Tambah Tugas">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+            <path d="M12 4v16M4 12h16"></path>
           </svg>
-          <div class="ring-center">
-            <strong id="kpiCompletionRate">0%</strong>
-            <span>Selesai</span>
-          </div>
-          <div class="sr-only"><div id="kpiProgressBar" style="width:0%"></div></div>
-        </div>
-      </article>
-
-      <article class="calendar-card">
-        <div class="calendar-card__head">
-          <div>
-            <h2 id="calendarMonthLabel">Jadwal 7 Hari</h2>
-            <p class="calendar-sub">Klik tanggal untuk menyaring tenggat tugas</p>
-          </div>
-          <button type="button" class="chip-clear hidden" id="clearDayFilterBtn">Semua Tanggal</button>
-        </div>
-        <div class="week-strip" id="weekStrip" role="group" aria-label="Filter tanggal tenggat"></div>
-        <div class="upcoming-callout" id="upcomingCallout"></div>
-      </article>
-    </section>
-
-    <section class="controls-bar" aria-label="Kontrol Tampilan dan Filter">
-      <div class="view-toggle" role="group" aria-label="Mode Tampilan">
-        <button type="button" class="toggle-btn is-active" id="viewKanbanBtn" data-view="kanban">Kanban</button>
-        <button type="button" class="toggle-btn" id="viewTableBtn" data-view="table">Tabel</button>
-      </div>
-
-      <div class="filters-row">
-        <select id="courseFilter" class="control-input" aria-label="Filter mata kuliah">
-          <option value="All">Semua Mata Kuliah</option>
-        </select>
-
-        <select id="priorityFilter" class="control-input" aria-label="Filter prioritas">
-          <option value="All">Semua Prioritas</option>
-          <option value="High">High Priority</option>
-          <option value="Medium">Medium Priority</option>
-          <option value="Low">Low Priority</option>
-        </select>
-
-        <div class="search-field">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <circle cx="11" cy="11" r="7"></circle>
-            <path d="m20 20-3.5-3.5" stroke-linecap="round"></path>
-          </svg>
-          <input type="search" id="taskSearch" placeholder="Cari judul atau mata kuliah..." aria-label="Cari tugas">
-        </div>
-      </div>
-    </section>
-
-    <main>
-      <section id="kanbanView" class="kanban-board" aria-label="Papan Kanban Tugas">
-        <div class="kanban-col" data-status="To Do">
-          <div class="kanban-col__head">
-            <div class="col-title-group">
-              <span class="col-dot col-dot--todo"></span>
-              <h2>To Do</h2>
-            </div>
-            <span class="col-count mono" id="countTodo">0</span>
-          </div>
-          <div class="kanban-list" id="colTodo"></div>
-        </div>
-
-        <div class="kanban-col" data-status="In Progress">
-          <div class="kanban-col__head">
-            <div class="col-title-group">
-              <span class="col-dot col-dot--progress"></span>
-              <h2>In Progress</h2>
-            </div>
-            <span class="col-count mono" id="countInProgress">0</span>
-          </div>
-          <div class="kanban-list" id="colInProgress"></div>
-        </div>
-
-        <div class="kanban-col" data-status="Done">
-          <div class="kanban-col__head">
-            <div class="col-title-group">
-              <span class="col-dot col-dot--done"></span>
-              <h2>Done</h2>
-            </div>
-            <span class="col-count mono" id="countDone">0</span>
-          </div>
-          <div class="kanban-list" id="colDone"></div>
-        </div>
-      </section>
-
-      <section id="tableView" class="table-card hidden" aria-label="Tabel Daftar Tugas">
-        <div class="table-scroll">
-          <table class="task-table">
-            <thead>
-              <tr>
-                <th>Judul Tugas</th>
-                <th>Mata Kuliah</th>
-                <th>Prioritas</th>
-                <th>Tenggat</th>
-                <th>Status</th>
-                <th>Aksi</th>
-              </tr>
-            </thead>
-            <tbody id="taskTableBody"></tbody>
-          </table>
-        </div>
-      </section>
-
-      <section class="analytics-grid" aria-label="Beban Mata Kuliah dan Modul Backend">
-        <article class="panel-card">
-          <div class="panel-card__head">
-            <div>
-              <h2>Distribusi Beban Mata Kuliah</h2>
-              <p>Perbandingan tugas aktif terhadap tugas yang sudah selesai</p>
-            </div>
-            <div class="legend-row">
-              <span><i class="dot dot--active"></i>Aktif</span>
-              <span><i class="dot dot--done"></i>Selesai</span>
-            </div>
-          </div>
-          <div id="courseChartContainer" class="chart-wrap"></div>
-        </article>
-
-        <article class="panel-card panel-card--subtle">
-          <div class="panel-card__head">
-            <div>
-              <h2>Modul Backend PHP &amp; MySQL</h2>
-              <p>Skema server-side yang disertakan pada repositori</p>
-            </div>
-          </div>
-          <ul class="arch-list">
-            <li><span class="mono">index.php / login.php</span><span>Autentikasi sesi mahasiswa berbasis NIM</span></li>
-            <li><span class="mono">dashboard.php</span><span>Tampilan daftar tugas &amp; ringkasan tenggat</span></li>
-            <li><span class="mono">tambah_tugas.php</span><span>Entri tugas baru ke tabel MySQL</span></li>
-            <li><span class="mono">edit_tugas.php / hapus_tugas.php</span><span>Pembaruan status &amp; penghapusan record</span></li>
-          </ul>
-        </article>
-      </section>
-    </main>
-
-    <footer class="app-footer">
-      <span>Manajemen Tugas Kuliah · Penyimpanan lokal aktif di browser</span>
-      <span class="mono">PHP + MySQL Source Included</span>
-    </footer>
-  </div>
-
-  <div class="modal-backdrop hidden" id="taskModal" role="dialog" aria-modal="true" aria-labelledby="taskModalTitle">
-    <div class="modal-box">
-      <div class="modal-box__head">
-        <h2 id="taskModalTitle">Tambah Tugas Baru</h2>
-        <button type="button" class="close-btn" id="closeTaskModalBtn" aria-label="Tutup modal">&times;</button>
-      </div>
-
-      <form id="taskForm" class="task-form">
-        <input type="hidden" id="taskId">
-
-        <label class="field">
-          <span>Judul Tugas</span>
-          <input type="text" id="taskTitle" placeholder="Contoh: Perancangan ERD Sistem Inventaris" required>
-        </label>
-
-        <div class="field-row">
-          <label class="field">
-            <span>Mata Kuliah</span>
-            <input type="text" id="taskCourse" placeholder="Basis Data Lanjut" required>
-          </label>
-
-          <label class="field">
-            <span>Deadline</span>
-            <input type="date" id="taskDeadline" required>
-          </label>
-        </div>
-
-        <div class="field-row">
-          <label class="field">
-            <span>Prioritas</span>
-            <select id="taskPriority">
-              <option value="High">High</option>
-              <option value="Medium" selected>Medium</option>
-              <option value="Low">Low</option>
-            </select>
-          </label>
-
-          <label class="field">
-            <span>Status</span>
-            <select id="taskStatus">
-              <option value="To Do">To Do</option>
-              <option value="In Progress">In Progress</option>
-              <option value="Done">Done</option>
-            </select>
-          </label>
-        </div>
-
-        <label class="field">
-          <span>Deskripsi / Catatan</span>
-          <textarea id="taskDesc" rows="3" placeholder="Ketentuan pengumpulan, format file, atau catatan penting..."></textarea>
-        </label>
-
-        <div class="modal-box__foot">
-          <button type="button" class="btn btn--soft" id="cancelTaskBtn">Batal</button>
-          <button type="submit" class="btn btn--teal">Simpan Tugas</button>
-        </div>
-      </form>
+          <span>Tugas</span>
+        </a>
+      </nav>
     </div>
+  </header>
+
+  <main id="mainContent" class="workspace-shell">
+    <div class="phi-grid">
+      <div class="broadsheet-col">
+        <section class="broadsheet-head" aria-label="Tajuk Papan Tugas">
+          <div class="broadsheet-head__copy">
+            <h1>Manajemen Tugas Kuliah</h1>
+            <p class="broadsheet-head__sub" id="heroSub">Pantau tenggat mata kuliah, prioritas pengerjaan, dan progres semester dalam satu lembar kerja.</p>
+          </div>
+          <button type="button" class="urgent-filter-btn" id="focusUrgentBtn" aria-pressed="false">
+            <span class="status-dot status-dot--solar" aria-hidden="true"></span>
+            <span id="focusUrgentLabel">Saring Mendesak</span>
+          </button>
+        </section>
+
+        <section class="broadsheet-metrics" aria-label="Ringkasan Progres Semester">
+          <div class="monument-figure">
+            <div class="monument-figure__body">
+              <div class="monument-figure__value tabular" id="kpiCompletionRate">0%</div>
+              <span class="monument-figure__caption" id="heroHeadline">Progres Tuntas</span>
+            </div>
+            <div class="monument-figure__tag sn-vertical-rl tabular" id="heroVerticalTag">0 MENDESAK</div>
+          </div>
+
+          <div class="open-metrics-row">
+            <div class="open-metric">
+              <div class="open-metric__num tabular">
+                <span class="status-dot status-dot--solar" id="urgentMetricDot" aria-hidden="true"></span>
+                <span id="kpiUrgent">0</span>
+              </div>
+              <span class="open-metric__label">Mendekati Deadline</span>
+              <span class="open-metric__detail" id="kpiUrgentNote">H-3 hingga terlambat</span>
+            </div>
+
+            <div class="open-metric">
+              <div class="open-metric__num tabular" id="kpiDoneCount">0</div>
+              <span class="open-metric__label">Selesai</span>
+              <span class="open-metric__detail" id="kpiTotalNote">dari 0 total tugas</span>
+            </div>
+
+            <div class="open-metric">
+              <div class="open-metric__num tabular" id="kpiCourseCount">0</div>
+              <span class="open-metric__label">Total Mata Kuliah</span>
+              <span class="open-metric__detail" id="kpiInProgressNote">0 sedang dikerjakan</span>
+            </div>
+          </div>
+        </section>
+
+        <section class="proportional-band" aria-label="Komposisi Status Tugas">
+          <div class="proportional-band__head">
+            <h2 class="proportional-band__title">Komposisi Status Semester</h2>
+            <span class="proportional-band__summary tabular" id="tapeSummaryText">0 tugas tercatat</span>
+          </div>
+
+          <div class="status-tape" id="statusTape" role="img" aria-label="Proporsi status tugas selesai, dikerjakan, dan belum mulai">
+            <div class="status-tape__seg status-tape__seg--done" id="tapeSegDone" style="width: 0%;"></div>
+            <div class="status-tape__seg status-tape__seg--progress" id="tapeSegProgress" style="width: 0%;"></div>
+            <div class="status-tape__seg status-tape__seg--todo" id="tapeSegTodo" style="width: 0%;"></div>
+          </div>
+
+          <ul class="status-tape__legend" aria-label="Keterangan status tugas">
+            <li>
+              <span class="status-dot status-dot--ink" aria-hidden="true"></span>
+              <span>Selesai</span>
+              <strong id="legendDone">0 (0%)</strong>
+            </li>
+            <li>
+              <span class="status-dot status-dot--solar" aria-hidden="true"></span>
+              <span>Dikerjakan</span>
+              <strong id="legendProgress">0 (0%)</strong>
+            </li>
+            <li>
+              <span class="status-dot status-dot--stone" aria-hidden="true"></span>
+              <span>Belum Mulai</span>
+              <strong id="legendTodo">0 (0%)</strong>
+            </li>
+          </ul>
+        </section>
+
+        <section class="deadline-calendar" aria-label="Kalender Tenggat 7 Hari">
+          <div class="deadline-calendar__head">
+            <div class="deadline-calendar__title-group">
+              <h2 id="calendarMonthLabel">Jadwal 7 Hari</h2>
+              <p class="deadline-calendar__hint">Pilih tanggal untuk menyaring tenggat tugas</p>
+            </div>
+            <button type="button" class="text-action-btn hidden" id="clearDayFilterBtn">Semua Tanggal</button>
+          </div>
+          <div class="week-strip" id="weekStrip" role="group" aria-label="Filter tanggal tenggat tujuh hari"></div>
+        </section>
+
+        <section id="taskLedgerSection" class="ledger-section" aria-label="Daftar Tugas Perkuliahan">
+          <div class="ledger-toolbar">
+            <div class="ledger-toolbar__top">
+              <h2>Daftar Tugas</h2>
+              <div class="view-tabs" role="tablist" aria-label="Mode tampilan daftar tugas">
+                <button type="button" class="view-tab is-active" id="viewLedgerBtn" data-view="ledger" role="tab" aria-selected="true" aria-controls="ledgerView">Daftar</button>
+                <button type="button" class="view-tab" id="viewKanbanBtn" data-view="kanban" role="tab" aria-selected="false" aria-controls="kanbanView">Papan</button>
+              </div>
+            </div>
+
+            <div class="filters-group">
+              <select id="courseFilter" class="filter-select" aria-label="Filter mata kuliah">
+                <option value="All">Semua Mata Kuliah</option>
+              </select>
+
+              <select id="priorityFilter" class="filter-select" aria-label="Filter prioritas">
+                <option value="All">Semua Prioritas</option>
+                <option value="High">Prioritas Tinggi</option>
+                <option value="Medium">Prioritas Sedang</option>
+                <option value="Low">Prioritas Rendah</option>
+              </select>
+
+              <div class="search-wrap">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <path d="M20 20L16.2 16.2"></path>
+                </svg>
+                <input type="search" id="taskSearch" placeholder="Cari judul atau mata kuliah" aria-label="Cari tugas">
+              </div>
+            </div>
+          </div>
+
+          <div class="active-filter-strip hidden" id="activeFilterStrip">
+            <span id="activeFilterLabel">Filter aktif</span>
+            <button type="button" class="active-filter-strip__btn" id="clearAllFiltersBtn">Hapus Filter</button>
+          </div>
+
+          <div id="ledgerView" role="tabpanel" aria-labelledby="viewLedgerBtn">
+            <ol class="task-ledger" id="taskLedgerList"></ol>
+            <div class="empty-state hidden" id="ledgerEmptyState">
+              <div class="empty-state__ring" aria-hidden="true"></div>
+              <h3 id="emptyStateTitle">Tidak ada tugas yang cocok</h3>
+              <p id="emptyStateDesc">Ubah kata kunci pencarian, lepas filter tanggal, atau tambahkan tugas baru melalui panel kanan.</p>
+              <button type="button" class="text-action-btn" id="emptyStateActionBtn">Reset Filter</button>
+            </div>
+          </div>
+
+          <div id="kanbanView" class="kanban-board hidden" role="tabpanel" aria-labelledby="viewKanbanBtn">
+            <div class="kanban-col" data-status="To Do">
+              <div class="kanban-col__head">
+                <h3 class="kanban-col__title">
+                  <span class="status-dot status-dot--stone" aria-hidden="true"></span>
+                  Belum Mulai
+                </h3>
+                <span class="kanban-col__count" id="countTodo">0</span>
+              </div>
+              <div class="kanban-list" id="colTodo"></div>
+            </div>
+
+            <div class="kanban-col" data-status="In Progress">
+              <div class="kanban-col__head">
+                <h3 class="kanban-col__title">
+                  <span class="status-dot status-dot--solar" aria-hidden="true"></span>
+                  Dikerjakan
+                </h3>
+                <span class="kanban-col__count" id="countInProgress">0</span>
+              </div>
+              <div class="kanban-list" id="colInProgress"></div>
+            </div>
+
+            <div class="kanban-col" data-status="Done">
+              <div class="kanban-col__head">
+                <h3 class="kanban-col__title">
+                  <span class="status-dot status-dot--ink" aria-hidden="true"></span>
+                  Selesai
+                </h3>
+                <span class="kanban-col__count" id="countDone">0</span>
+              </div>
+              <div class="kanban-list" id="colDone"></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="analytics-section" aria-label="Beban Mata Kuliah dan Arsitektur Backend">
+          <article class="broadsheet-panel">
+            <div class="broadsheet-panel__head">
+              <div>
+                <h2>Distribusi Beban Mata Kuliah</h2>
+                <p class="broadsheet-panel__sub">Perbandingan tugas aktif terhadap tugas yang telah selesai per mata kuliah.</p>
+              </div>
+              <div class="chart-legend" aria-label="Legenda grafik mata kuliah">
+                <span><i class="chart-swatch chart-swatch--active" aria-hidden="true"></i>Aktif</span>
+                <span><i class="chart-swatch chart-swatch--done" aria-hidden="true"></i>Selesai</span>
+              </div>
+            </div>
+
+            <div id="courseChartContainer" class="chart-stage"></div>
+
+            <details class="chart-fallback">
+              <summary>Lihat tabel data beban mata kuliah</summary>
+              <div class="table-scroll">
+                <table class="fallback-table">
+                  <thead>
+                    <tr>
+                      <th scope="col">Mata Kuliah</th>
+                      <th scope="col">Aktif</th>
+                      <th scope="col">Selesai</th>
+                      <th scope="col">Total</th>
+                    </tr>
+                  </thead>
+                  <tbody id="courseTableFallbackBody"></tbody>
+                </table>
+              </div>
+            </details>
+          </article>
+
+          <article class="broadsheet-panel">
+            <div class="broadsheet-panel__head">
+              <div>
+                <h2>Modul Backend PHP &amp; MySQL</h2>
+                <p class="broadsheet-panel__sub">Arsitektur server-side lengkap yang tersedia pada repositori sumber.</p>
+              </div>
+            </div>
+
+            <ul class="arch-list">
+              <li>
+                <span class="arch-list__file">index.php / login.php</span>
+                <span class="arch-list__desc">Autentikasi sesi mahasiswa dan registrasi akun berbasis NIM</span>
+              </li>
+              <li>
+                <span class="arch-list__file">dashboard.php</span>
+                <span class="arch-list__desc">Lembar ringkasan progres, daftar tugas MySQL, dan detail tugas</span>
+              </li>
+              <li>
+                <span class="arch-list__file">tambah_tugas.php</span>
+                <span class="arch-list__desc">Form pencatatan tugas baru ke tabel tugas di database</span>
+              </li>
+              <li>
+                <span class="arch-list__file">edit_tugas.php / hapus_tugas.php</span>
+                <span class="arch-list__desc">Pembaruan status pengerjaan, tenggat, dan penghapusan data</span>
+              </li>
+            </ul>
+          </article>
+        </section>
+      </div>
+
+      <aside id="composerSection" class="composer-col" aria-label="Form Tambah Tugas dan Ringkasan Mingguan">
+        <div class="tri-band">
+          <div class="tri-band__composer">
+            <div class="composer-head">
+              <h2 id="composerHeading">Tambah Tugas</h2>
+              <button type="button" class="composer-cancel hidden" id="cancelEditBtn">Batal Edit</button>
+            </div>
+
+            <div class="form-error-summary hidden" id="formErrorSummary" role="alert" tabindex="-1">
+              <strong>Periksa isian tugas berikut:</strong>
+              <ul id="formErrorList"></ul>
+            </div>
+
+            <form id="taskForm" class="composer-form" novalidate>
+              <input type="hidden" id="taskId" value="">
+
+              <div class="field-group">
+                <label for="taskTitle">Judul Tugas</label>
+                <input type="text" id="taskTitle" class="sn-input" placeholder="Contoh: Perancangan ERD Sistem Inventaris" required autocomplete="off">
+              </div>
+
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="taskCourse">Mata Kuliah</label>
+                  <input type="text" id="taskCourse" class="sn-input" list="courseSuggestions" placeholder="Basis Data Lanjut" required autocomplete="off">
+                  <datalist id="courseSuggestions"></datalist>
+                </div>
+
+                <div class="field-group">
+                  <label for="taskDeadline">Tenggat</label>
+                  <input type="date" id="taskDeadline" class="sn-input tabular" required>
+                </div>
+              </div>
+
+              <div class="field-grid">
+                <div class="field-group">
+                  <label for="taskPriority">Prioritas</label>
+                  <select id="taskPriority" class="sn-input">
+                    <option value="High">Tinggi (High)</option>
+                    <option value="Medium" selected>Sedang (Medium)</option>
+                    <option value="Low">Rendah (Low)</option>
+                  </select>
+                </div>
+
+                <div class="field-group">
+                  <label for="taskStatus">Status</label>
+                  <select id="taskStatus" class="sn-input">
+                    <option value="To Do">Belum Mulai</option>
+                    <option value="In Progress">Dikerjakan</option>
+                    <option value="Done">Selesai</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="taskDesc">Catatan Pengumpulan</label>
+                <textarea id="taskDesc" class="sn-input" rows="2" placeholder="Format berkas, ketentuan rubrik, atau link referensi"></textarea>
+              </div>
+            </form>
+          </div>
+
+          <div class="tri-band__summary" aria-label="Ringkasan Progres dan Tenggat Mingguan">
+            <ul class="summary-rows">
+              <li class="summary-row">
+                <span class="summary-row__label">Tugas Aktif</span>
+                <span class="summary-row__val" id="summaryActiveCount">0 tugas</span>
+              </li>
+              <li class="summary-row">
+                <span class="summary-row__label">Mendekati Tenggat</span>
+                <span class="summary-row__val summary-row__val--urgent">
+                  <span class="status-dot status-dot--solar" aria-hidden="true"></span>
+                  <span id="summaryUrgentCount">0 mendesak</span>
+                </span>
+              </li>
+              <li class="summary-row">
+                <span class="summary-row__label">Tenggat Terdekat</span>
+                <span class="summary-row__val" id="summaryNextDeadline">Tidak ada tenggat aktif</span>
+              </li>
+            </ul>
+
+            <div class="summary-total">
+              <span class="summary-total__label">Progres Semester</span>
+              <span class="summary-total__value" id="summaryCompletionPct">0%</span>
+            </div>
+          </div>
+
+          <button type="submit" form="taskForm" class="tri-band__cta" id="composerSubmitBtn">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+              <path d="M12 4v16M4 12h16"></path>
+            </svg>
+            <span id="composerSubmitLabel">Tambah Tugas</span>
+          </button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span><strong>Muhammad Sultan Hafidz Herawan</strong> · S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS</span>
+    <span>Penyimpanan lokal aktif · Modul PHP &amp; MySQL disertakan</span>
+  </footer>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite">
+    <span id="toastText"></span>
+    <button type="button" class="toast__undo hidden" id="toastUndoBtn">Urungkan</button>
   </div>
 
-  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
   <script src="demo.js"></script>
 </body>
 </html>
