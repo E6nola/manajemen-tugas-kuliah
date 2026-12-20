@@ -2,6 +2,11 @@
 session_start();
 include 'koneksi.php';
 
+if (!isset($_SESSION['user_id'])) {
+    header("Location: index.php");
+    exit;
+}
+
 if (isset($_POST['simpan'])) {
     $user_id = $_SESSION['user_id'];
     $judul = $_POST['judul'];
@@ -13,52 +18,68 @@ if (isset($_POST['simpan'])) {
     VALUES ('$user_id', '$judul', '$deskripsi', '$deadline', '$status')");
 
     header("Location: dashboard.php");
-}
-if (!isset($_SESSION['user_id'])) {
-    header("Location: index.php");
+    exit;
 }
 ?>
-
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-    <title>Tambah Tugas</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tambah Tugas: Manajemen Tugas Kuliah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header class="header">
-  <a href="dashboard.php" class="back-btn">← Kembali</a>
-</header>
+  <header class="header">
+    <div class="header__inner">
+      <a href="dashboard.php" class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+        Kembali ke Dashboard
+      </a>
+    </div>
+  </header>
 
-<div class="page-center">
-  <div class="card">
+  <main class="page-center">
+    <section class="form-sheet" aria-label="Form Tambah Tugas">
+      <h1>Tambah Tugas</h1>
+      <p class="form-sheet__sub">Masukkan rincian tugas kuliah baru untuk disimpan ke database.</p>
 
-    <h2>Tambah Tugas</h2>
+      <form action="" method="post">
+        <div class="field">
+          <label for="judul">Judul Tugas</label>
+          <input type="text" id="judul" name="judul" required>
+        </div>
 
-    <form action="" method="post">
-      <label>Judul Tugas</label>
-      <input type="text" name="judul" required>
+        <div class="field">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea id="deskripsi" name="deskripsi"></textarea>
+        </div>
 
-      <label>Deskripsi</label>
-      <textarea name="deskripsi"></textarea>
+        <div class="field">
+          <label for="deadline">Deadline</label>
+          <input type="date" id="deadline" name="deadline">
+        </div>
 
-      <label>Deadline</label>
-      <input type="date" name="deadline">
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="Belum">Belum</option>
+            <option value="Selesai">Selesai</option>
+          </select>
+        </div>
 
-      <label>Status</label>
-      <select name="status">
-        <option value="Belum">Belum</option>
-        <option value="Selesai">Selesai</option>
-      </select>
+        <button type="submit" name="simpan" class="btn primary full">Simpan Tugas</button>
+      </form>
+    </section>
+  </main>
 
-      <button type="submit" name="simpan" class="btn primary">
-        Simpan
-      </button>
-    </form>
-
-  </div>
-</div>
-
-
+  <footer class="app-footer">
+    Muhammad Sultan Hafidz Herawan · S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS
+  </footer>
 </body>
 </html>

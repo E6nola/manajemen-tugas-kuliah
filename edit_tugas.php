@@ -3,7 +3,8 @@ session_start();
 include 'koneksi.php';
 
 if (!isset($_SESSION['user_id'])) {
-  header("Location: index.php");
+    header("Location: index.php");
+    exit;
 }
 
 $id = $_GET['id'];
@@ -13,63 +14,82 @@ $query = mysqli_query($conn, "SELECT * FROM tugas WHERE id='$id' AND user_id='$u
 $data = mysqli_fetch_assoc($query);
 
 if (isset($_POST['update'])) {
-  $judul = $_POST['judul'];
-  $deskripsi = $_POST['deskripsi'];
-  $deadline = $_POST['deadline'];
-  $status = $_POST['status'];
+    $judul = $_POST['judul'];
+    $deskripsi = $_POST['deskripsi'];
+    $deadline = $_POST['deadline'];
+    $status = $_POST['status'];
 
-  mysqli_query($conn, "UPDATE tugas SET
-    judul='$judul',
-    deskripsi='$deskripsi',
-    deadline='$deadline',
-    status='$status'
-    WHERE id='$id' AND user_id='$user_id'
-  ");
+    mysqli_query($conn, "UPDATE tugas SET
+      judul='$judul',
+      deskripsi='$deskripsi',
+      deadline='$deadline',
+      status='$status'
+      WHERE id='$id' AND user_id='$user_id'
+    ");
 
-  header("Location: dashboard.php");
+    header("Location: dashboard.php");
+    exit;
 }
 ?>
-
 <!DOCTYPE html>
-<html>
+<html lang="id">
 <head>
-  <title>Edit Tugas</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Edit Tugas: Manajemen Tugas Kuliah</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <header class="header">
+    <div class="header__inner">
+      <a href="dashboard.php" class="back-btn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="square" aria-hidden="true">
+          <path d="M15 5l-7 7 7 7"></path>
+        </svg>
+        Kembali ke Dashboard
+      </a>
+    </div>
+  </header>
 
-<header class="header">
-  <a href="dashboard.php" class="back-btn">← Kembali</a>
-</header>
+  <main class="page-center">
+    <section class="form-sheet" aria-label="Form Edit Tugas">
+      <h1>Edit Tugas</h1>
+      <p class="form-sheet__sub">Perbarui judul, catatan, tenggat, atau status pengerjaan tugas kuliah.</p>
 
-<div class="page-center">
-  <div class="card">
+      <form method="post">
+        <div class="field">
+          <label for="judul">Judul Tugas</label>
+          <input type="text" id="judul" name="judul" value="<?= htmlspecialchars($data['judul']) ?>" required>
+        </div>
 
-    <h2>Edit Tugas</h2>
+        <div class="field">
+          <label for="deskripsi">Deskripsi</label>
+          <textarea id="deskripsi" name="deskripsi"><?= htmlspecialchars($data['deskripsi']) ?></textarea>
+        </div>
 
-    <form method="post">
-      <label>Judul Tugas</label>
-      <input type="text" name="judul" value="<?= htmlspecialchars($data['judul']) ?>" required>
+        <div class="field">
+          <label for="deadline">Deadline</label>
+          <input type="date" id="deadline" name="deadline" value="<?= htmlspecialchars($data['deadline']) ?>">
+        </div>
 
-      <label>Deskripsi</label>
-      <textarea name="deskripsi"><?= htmlspecialchars($data['deskripsi']) ?></textarea>
+        <div class="field">
+          <label for="status">Status</label>
+          <select id="status" name="status">
+            <option value="Belum" <?= $data['status'] == 'Belum' ? 'selected' : '' ?>>Belum</option>
+            <option value="Selesai" <?= $data['status'] == 'Selesai' ? 'selected' : '' ?>>Selesai</option>
+          </select>
+        </div>
 
-      <label>Deadline</label>
-      <input type="date" name="deadline" value="<?= $data['deadline'] ?>">
+        <button type="submit" name="update" class="btn primary full">Simpan Perubahan</button>
+      </form>
+    </section>
+  </main>
 
-      <label>Status</label>
-      <select name="status">
-        <option value="Belum" <?= $data['status']=='Belum'?'selected':'' ?>>Belum</option>
-        <option value="Selesai" <?= $data['status']=='Selesai'?'selected':'' ?>>Selesai</option>
-      </select>
-
-      <button type="submit" name="update" class="btn primary full">
-        Update Tugas
-      </button>
-    </form>
-
-  </div>
-</div>
-
+  <footer class="app-footer">
+    Muhammad Sultan Hafidz Herawan · S1 Sistem Informasi · Fakultas Teknologi Cerdas (FTC) · UDINUS
+  </footer>
 </body>
 </html>
