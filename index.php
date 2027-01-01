@@ -43,7 +43,7 @@ if (isset($_POST['register'])) {
   <title>Masuk &amp; Registrasi: Manajemen Tugas Kuliah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -51,7 +51,7 @@ if (isset($_POST['register'])) {
     <section class="auth-manifesto" aria-label="Identitas Portal Tugas">
       <div class="auth-manifesto__copy">
         <a class="brand-mark" href="index.php">
-          P<span class="sr-only">O</span><span class="brand-mark__solar-o" style="background:#FFFFFF;" aria-hidden="true"></span>RTAL TUGAS
+          P<span class="sr-only">O</span>ORTAL TUGAS
         </a>
         <h1>Manajemen Tugas Kuliah</h1>
         <p>Catat tenggat mata kuliah, perbarui status pengerjaan, dan pantau progres semester berbasis akun NIM.</p>

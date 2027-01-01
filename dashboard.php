@@ -33,14 +33,14 @@ $pendingPct = $totalTasks > 0 ? (100 - $completionPct) : 0;
   <title>Dashboard Tugas: Manajemen Tugas Kuliah</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400..700&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
   <header class="header">
     <div class="header__inner">
       <a class="brand-mark" href="dashboard.php">
-        P<span class="sr-only">O</span><span class="brand-mark__solar-o" aria-hidden="true"></span>RTAL TUGAS
+        P<span class="sr-only">O</span>ORTAL TUGAS
       </a>
       <div class="header-meta">
         <span>NIM: <strong><?php echo htmlspecialchars($_SESSION['nim']); ?></strong></span>

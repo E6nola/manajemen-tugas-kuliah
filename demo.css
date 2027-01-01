@@ -1,28 +1,22 @@
-/* ==========================================================================
-   SOLAR NOIR v1.0 - Manajemen Tugas Kuliah (Static Broadsheet & Tri-Band)
-   Palette: #F8D028 / #F8B828 / #FFFFFF / #0A0A0A / #DFE1DD / #ECEEE9
-   Typography: Bodoni Moda (Display Serif) + Jost (Geometric Humanist Sans)
-   ========================================================================== */
-
 :root {
-  --sn-solar: #F8D028;
-  --sn-solar-ring: #F8B828;
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
   --sn-white: #FFFFFF;
-  --sn-ink: #0A0A0A;
-  --sn-stone: #DFE1DD;
-  --sn-stone-soft: #ECEEE9;
-  --sn-hairline: #C6C8C2;
-  --sn-muted: #636560;
-  --sn-dark-surface: #141414;
-  --sn-dark-border: #262626;
-  --sn-dark-muted: #9A9C96;
-  --sn-destructive-light: #C81E1E;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
   --sn-destructive-noir: #F87171;
 
-  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
-  --font-ui: "Jost", "Futura", system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --radius-sharp: 0px;
+  Npx;
   --radius-sheet-top: 24px 24px 0 0;
   --radius-pill: 9999px;
 
@@ -66,11 +60,10 @@ body {
 }
 
 ::selection {
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
 }
 
-/* Thin Hairline Scrollbars */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -88,7 +81,6 @@ body {
   background: var(--sn-ink);
 }
 
-/* Focus & Accessibility */
 :focus-visible {
   outline: 2px solid var(--sn-ink);
   outline-offset: 2px;
@@ -104,7 +96,7 @@ body {
   color: var(--sn-white);
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   text-decoration: none;
 }
@@ -133,14 +125,12 @@ body {
   font-variant-numeric: tabular-nums;
 }
 
-/* Vertical -90deg Editorial Stamp (<= 20 chars) */
 .sn-vertical-rl {
   writing-mode: vertical-rl;
   transform: rotate(180deg);
   white-space: nowrap;
 }
 
-/* Interactive Controls & Tactile Press */
 button,
 a[href],
 select,
@@ -165,9 +155,6 @@ textarea {
   color: inherit;
 }
 
-/* ==========================================================================
-   MASTHEAD HEADER (64px sticky, 1px hairline)
-   ========================================================================== */
 .site-header {
   position: sticky;
   top: 0;
@@ -208,9 +195,10 @@ textarea {
   height: 0.68em;
   margin: 0 0.04em;
   border-radius: var(--radius-pill);
-  background-color: var(--sn-solar);
+  background-color: #1D1D1F;
   vertical-align: 0.02em;
-}
+
+  color: #FFFFFF;}
 
 .brand-nav {
   display: flex;
@@ -227,10 +215,10 @@ textarea {
   padding: 0 var(--space-2);
   background: transparent;
   border: 1px solid transparent;
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   white-space: nowrap;
   color: var(--sn-ink);
@@ -257,24 +245,22 @@ textarea {
 }
 
 .nav-action--outlined:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   background-color: var(--sn-white);
 }
 
 .nav-action--jump {
   display: none;
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
   font-weight: 600;
 }
 
 .nav-action--jump:hover {
-  background-color: var(--sn-solar-ring);
-}
+  background-color: #1D1D1F;
 
-/* ==========================================================================
-   PHI WORKSPACE SHELL (61.8% Daylight Broadsheet : 38.2% Tri-Band Column)
-   ========================================================================== */
+  color: #FFFFFF;}
+
 .workspace-shell {
   max-width: 1440px;
   margin: 0 auto;
@@ -293,16 +279,13 @@ textarea {
   min-width: 0;
 }
 
-/* ==========================================================================
-   BROADSHEET HEADER & MONUMENTAL HERO METRICS (Zero Boxed KPI Cards)
-   ========================================================================== */
 .broadsheet-head {
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: var(--space-3);
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--sn-ink);
+  border-bottom: 1px solid #E8E8EC;
 }
 
 .broadsheet-head__copy {
@@ -335,11 +318,11 @@ textarea {
   min-height: 44px;
   padding: 0 var(--space-2);
   background-color: var(--sn-white);
-  border: 1px solid var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  border: 1px solid #E8E8EC;
+  border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-ink);
   transition: background-color var(--dur-snap) var(--ease-editorial),
@@ -369,8 +352,9 @@ textarea {
 }
 
 .status-dot--solar {
-  background-color: var(--sn-solar);
-}
+  background-color: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .status-dot--ink {
   background-color: var(--sn-ink);
@@ -385,7 +369,6 @@ textarea {
   background-color: var(--sn-destructive-light);
 }
 
-/* Open Broadsheet Metrics Band */
 .broadsheet-metrics {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
@@ -434,12 +417,12 @@ textarea {
   justify-content: center;
   padding: var(--space-1) 6px;
   min-width: 26px;
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
+  border-radius: 9999px;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   line-height: 1;
 }
@@ -495,9 +478,6 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* ==========================================================================
-   SWISS PROPORTIONAL TASK STATUS TAPE (0px Bar: #0A0A0A | #F8D028 | #DFE1DD)
-   ========================================================================== */
 .proportional-band {
   padding: var(--space-3) 0;
   border-bottom: 1px solid var(--sn-hairline);
@@ -559,8 +539,8 @@ textarea {
 }
 
 .status-tape__seg--progress {
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #D2D2D7;
+  color: #1D1D1F;
 }
 
 .status-tape__seg--todo {
@@ -590,9 +570,6 @@ textarea {
   color: var(--sn-muted);
 }
 
-/* ==========================================================================
-   7-DAY CIRCULAR DEADLINE STRIP (44px Circular Discs)
-   ========================================================================== */
 .deadline-calendar {
   padding: var(--space-3) 0;
   border-bottom: 1px solid var(--sn-hairline);
@@ -634,10 +611,10 @@ textarea {
   padding: 0 var(--space-2);
   background: transparent;
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-ink);
   transition: background-color var(--dur-snap) var(--ease-editorial),
@@ -646,7 +623,7 @@ textarea {
 }
 
 .text-action-btn:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   background-color: var(--sn-stone-soft);
 }
 
@@ -712,13 +689,13 @@ textarea {
 }
 
 .day-slot.is-today .day-slot__disc {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   font-weight: 600;
 }
 
 .day-slot.is-selected .day-slot__disc {
   background-color: var(--sn-ink);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   color: var(--sn-white);
   font-weight: 600;
 }
@@ -740,20 +717,19 @@ textarea {
 }
 
 .day-slot.has-due .day-slot__dot {
-  background-color: var(--sn-solar);
-}
+  background-color: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .day-slot.has-overdue .day-slot__dot {
   background-color: var(--sn-destructive-light);
 }
 
 .day-slot.is-selected.has-overdue .day-slot__dot {
-  background-color: var(--sn-solar);
-}
+  background-color: #1D1D1F;
 
-/* ==========================================================================
-   LEDGER CONTROLS BAR (View Toggle + Underline Search + Filters)
-   ========================================================================== */
+  color: #FFFFFF;}
+
 .ledger-section {
   padding-top: var(--space-3);
 }
@@ -763,7 +739,7 @@ textarea {
   flex-direction: column;
   gap: var(--space-2);
   padding-bottom: var(--space-2);
-  border-bottom: 1px solid var(--sn-ink);
+  border-bottom: 1px solid #E8E8EC;
 }
 
 .ledger-toolbar__top {
@@ -835,7 +811,7 @@ textarea {
   background-color: transparent;
   border: none;
   border-bottom: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   font-size: 0.875rem;
   color: var(--sn-ink);
   transition: border-color var(--dur-snap) var(--ease-editorial);
@@ -871,7 +847,7 @@ textarea {
   padding: 0 var(--space-1);
   background: transparent;
   border: none;
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   font-size: 0.9375rem;
   color: var(--sn-ink);
 }
@@ -884,7 +860,6 @@ textarea {
   color: var(--sn-muted);
 }
 
-/* Active filter notice bar */
 .active-filter-strip {
   display: flex;
   align-items: center;
@@ -902,18 +877,15 @@ textarea {
   min-height: 36px;
   padding: 0 var(--space-2);
   background: var(--sn-white);
-  border: 1px solid var(--sn-ink);
-  border-radius: var(--radius-sharp);
+  border: 1px solid #E8E8EC;
+  border-radius: 9999px;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-ink);
 }
 
-/* ==========================================================================
-   OPEN 1PX HAIRLINE TASK LEDGER (Zero Outer Box, Zero Border-Left > 1px)
-   ========================================================================== */
 .task-ledger {
   margin: 0;
   padding: 0;
@@ -935,7 +907,6 @@ textarea {
   background-color: var(--sn-stone-soft);
 }
 
-/* Urgent rows: subtle Soft Stone wash + Solar badge/dot (NO thick border-left) */
 .ledger-row--urgent {
   background-color: var(--sn-stone-soft);
 }
@@ -968,7 +939,7 @@ textarea {
   padding: 0;
   background: transparent;
   border: none;
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   transition: transform var(--dur-press) var(--ease-editorial);
 }
 
@@ -983,7 +954,7 @@ textarea {
   width: 22px;
   height: 22px;
   border-radius: var(--radius-pill);
-  border: 1px solid var(--sn-ink);
+  border: 1px solid #E8E8EC;
   background-color: var(--sn-white);
   color: var(--sn-white);
   transition: background-color var(--dur-toggle) var(--ease-editorial),
@@ -992,7 +963,7 @@ textarea {
 
 .done-toggle[aria-pressed="true"] .done-toggle__ring {
   background-color: var(--sn-ink);
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .ledger-row__main {
@@ -1011,7 +982,7 @@ textarea {
 .course-tag {
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-ink);
 }
@@ -1023,7 +994,7 @@ textarea {
 .priority-tag {
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-muted);
 }
@@ -1073,16 +1044,15 @@ textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Sharp 0px Tri-Color Status Tags (ZERO Neon Green) */
 .sn-tag {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   padding: 3px 8px;
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   line-height: 1.2;
   white-space: nowrap;
@@ -1090,8 +1060,8 @@ textarea {
 
 .sn-tag--urgent,
 .sn-tag--soon {
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
 }
 
 .sn-tag--overdue {
@@ -1123,7 +1093,7 @@ textarea {
   padding: 0 var(--space-1);
   background-color: var(--sn-white);
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.06em;
@@ -1132,7 +1102,7 @@ textarea {
 
 .status-select:hover,
 .status-select:focus {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
 }
 
 .row-btn {
@@ -1143,10 +1113,10 @@ textarea {
   padding: 0 var(--space-2);
   background-color: transparent;
   border: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-ink);
   transition: background-color var(--dur-snap) var(--ease-editorial),
@@ -1155,7 +1125,7 @@ textarea {
 }
 
 .row-btn:hover {
-  border-color: var(--sn-ink);
+  border-color: #E8E8EC;
   background-color: var(--sn-white);
 }
 
@@ -1172,9 +1142,6 @@ textarea {
   background-color: var(--sn-white);
 }
 
-/* ==========================================================================
-   SECONDARY VIEW: 3-COLUMN HAIRLINE KANBAN BOARD (Zero Shadows, 0px Sharp)
-   ========================================================================== */
 .kanban-board {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1197,7 +1164,7 @@ textarea {
   justify-content: space-between;
   padding-bottom: var(--space-2);
   margin-bottom: var(--space-2);
-  border-bottom: 1px solid var(--sn-ink);
+  border-bottom: 1px solid #E8E8EC;
 }
 
 .kanban-col__title {
@@ -1273,9 +1240,6 @@ textarea {
   text-align: center;
 }
 
-/* ==========================================================================
-   EMPTY STATE (With Thick #F8B828 Ring Motif)
-   ========================================================================== */
 .empty-state {
   display: flex;
   flex-direction: column;
@@ -1290,7 +1254,7 @@ textarea {
   height: 56px;
   margin-bottom: var(--space-2);
   border-radius: var(--radius-pill);
-  border: 12px solid var(--sn-solar-ring);
+  border: 12px solid #E8E8EC;
 }
 
 .empty-state h3 {
@@ -1308,9 +1272,6 @@ textarea {
   font-size: 1rem;
 }
 
-/* ==========================================================================
-   COURSE WORKLOAD CHART (Daylight SVG on #ECEEE9 + Accessible Table Fallback)
-   ========================================================================== */
 .analytics-section {
   margin-top: var(--space-6);
   display: grid;
@@ -1320,7 +1281,7 @@ textarea {
 
 .broadsheet-panel {
   padding-top: var(--space-3);
-  border-top: 1px solid var(--sn-ink);
+  border-top: 1px solid #E8E8EC;
 }
 
 .broadsheet-panel__head {
@@ -1370,8 +1331,9 @@ textarea {
 }
 
 .chart-swatch--active {
-  background-color: var(--sn-solar);
-}
+  background-color: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .chart-swatch--done {
   background-color: var(--sn-ink);
@@ -1380,7 +1342,7 @@ textarea {
 .chart-stage {
   padding: var(--space-3);
   background-color: var(--sn-stone-soft);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
 }
 
 .course-bars-list {
@@ -1460,7 +1422,6 @@ textarea {
   border-bottom-color: var(--sn-ink);
 }
 
-/* Backend Architecture Open Hairline Index */
 .arch-list {
   margin: var(--space-2) 0 0;
   padding: 0;
@@ -1486,12 +1447,6 @@ textarea {
   color: var(--sn-muted);
 }
 
-/* ==========================================================================
-   RIGHT 38.2% TRI-BAND TASK COMPOSER & WEEKLY SUMMARY COLUMN
-   Band 1: Pure White Underline Composer
-   Band 2: Ink Black [24px 24px 0 0] Semester Progress & Urgent Count Slab
-   Band 3: Full-Width Sunburst Yellow #F8D028 TAMBAH TUGAS CTA
-   ========================================================================== */
 .composer-col {
   min-width: 0;
   padding-left: var(--space-4);
@@ -1534,7 +1489,7 @@ textarea {
   min-height: 36px;
   padding: 0 var(--space-2);
   background: var(--sn-stone-soft);
-  border: 1px solid var(--sn-ink);
+  border: 1px solid #E8E8EC;
   border-radius: var(--radius-sharp);
   font-size: 0.6875rem;
   font-weight: 600;
@@ -1543,7 +1498,6 @@ textarea {
   color: var(--sn-ink);
 }
 
-/* Focusable Form Validation Error Summary */
 .form-error-summary {
   margin-bottom: var(--space-2);
   padding: var(--space-2);
@@ -1599,7 +1553,6 @@ textarea {
   margin-bottom: var(--space-micro);
 }
 
-/* Architectural Underline Inputs */
 .sn-input {
   width: 100%;
   min-height: 44px;
@@ -1607,7 +1560,7 @@ textarea {
   background-color: transparent;
   border: none;
   border-bottom: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   font-size: 0.9375rem;
   color: var(--sn-ink);
   transition: border-color var(--dur-snap) var(--ease-editorial);
@@ -1637,7 +1590,6 @@ textarea.sn-input {
   line-height: 1.45;
 }
 
-/* Band 2: Ink Black [24px 24px 0 0] Semester Summary Slab */
 .tri-band__summary {
   background-color: var(--sn-ink);
   color: var(--sn-white);
@@ -1646,7 +1598,7 @@ textarea.sn-input {
 }
 
 .tri-band__summary :focus-visible {
-  outline-color: var(--sn-solar);
+  outline-color: #1D1D1F;
 }
 
 .summary-rows {
@@ -1686,7 +1638,7 @@ textarea.sn-input {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  color: var(--sn-solar);
+  color: #1D1D1F;
 }
 
 .summary-total {
@@ -1710,11 +1662,10 @@ textarea.sn-input {
   font-size: 2.25rem;
   font-weight: 500;
   line-height: 1;
-  color: var(--sn-solar);
+  color: #FFFFFF;
   font-variant-numeric: tabular-nums;
 }
 
-/* Band 3: Full-Width Sunburst Yellow #F8D028 CTA */
 .tri-band__cta {
   display: flex;
   align-items: center;
@@ -1723,29 +1674,27 @@ textarea.sn-input {
   width: 100%;
   min-height: 64px;
   padding: var(--space-2) var(--space-3);
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
   border: none;
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   font-size: 0.8125rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   transition: background-color var(--dur-snap) var(--ease-editorial),
               transform var(--dur-press) var(--ease-editorial);
 }
 
 .tri-band__cta:hover {
-  background-color: var(--sn-solar-ring);
-}
+  background-color: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .tri-band__cta:active {
   transform: scale(0.985);
 }
 
-/* ==========================================================================
-   FOOTER & LIVE TOAST
-   ========================================================================== */
 .site-footer {
   max-width: 1440px;
   margin: var(--space-6) auto 0;
@@ -1784,8 +1733,8 @@ textarea.sn-input {
 .toast__undo {
   min-height: 36px;
   padding: 0 var(--space-2);
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
   border: none;
   border-radius: var(--radius-sharp);
   font-size: 0.75rem;
@@ -1794,11 +1743,7 @@ textarea.sn-input {
   text-transform: uppercase;
 }
 
-/* ==========================================================================
-   RESPONSIVE BREAKPOINTS (1080px, 768px, 420px / 360px Safe)
-   ========================================================================== */
-@media (max-width: 1080px) {
-  .site-header__inner {
+@media (max-width: 1080px) {.site-header__inner {
     padding: 0 var(--space-3);
   }
 
@@ -1815,7 +1760,7 @@ textarea.sn-input {
     padding-left: 0;
     padding-top: var(--space-4);
     border-left: none;
-    border-top: 1px solid var(--sn-ink);
+    border-top: 1px solid #E8E8EC;
   }
 
   .tri-band {
@@ -1831,8 +1776,7 @@ textarea.sn-input {
   }
 }
 
-@media (max-width: 768px) {
-  .broadsheet-head {
+@media (max-width: 768px) {.broadsheet-head {
     flex-direction: column;
     align-items: flex-start;
   }
@@ -1909,8 +1853,7 @@ textarea.sn-input {
   }
 }
 
-@media (max-width: 560px) {
-  .label-full {
+@media (max-width: 560px) {.label-full {
     display: none;
   }
 
@@ -1999,8 +1942,7 @@ textarea.sn-input {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
+@media (prefers-reduced-motion: reduce) {*,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
@@ -2008,4 +1950,223 @@ textarea.sn-input {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+:root {
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
+  --sn-white: #FFFFFF;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
+  --sn-destructive-noir: #F87171;
+  --sn-status-active: #1D1D1F;
+  --sn-status-settled-light: #1D1D1F;
+  --sn-status-settled-noir: #FFFFFF;
+  --accent-primary: #1D1D1F;
+  --accent-ring: #EAEAEF;
+  --accent-on: #FFFFFF;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --radius-sharp: 16px;
+  --radius-modal: 20px;
+  --radius-sheet-top: 24px 24px 0 0;
+  --radius-pill: 9999px;
+}
+
+html, body {
+  background: #FFFFFF;
+  color: #1D1D1F;
+  font-family: var(--font-ui);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+::selection {
+  background: #1D1D1F;
+  color: #FFFFFF;
+}
+
+[data-surface="noir"],
+[class*="triband-slab"],
+[class*="summary-slab"],
+[class*="noir-header"],
+[class*="noir-rail"],
+[class*="noir-panel"],
+.triband-summary,
+.order-summary-slab,
+.bag-summary-slab,
+.checkout-slab {
+  --sn-solar: #FFFFFF;
+  --sn-solar-ring: #A1A1A6;
+  --accent-primary: #FFFFFF;
+  --sn-status-active: #FFFFFF;
+  --accent-on: #1D1D1F;
+  --surface-bg: #1D1D1F;
+  --surface-fg: #FFFFFF;
+  --surface-muted: #A1A1A6;
+  --surface-border: #3A3A3C;
+}
+
+[data-surface="noir"] [class*="summary-total"],
+[data-surface="noir"] [class*="posture-total"],
+[data-surface="noir"] [class*="slab-total"],
+[data-surface="noir"] [class*="settlement-total"],
+[data-surface="noir"] [class*="watch-delta"],
+[data-surface="noir"] [class*="risk-id"],
+[data-surface="noir"] .rem-id,
+[data-surface="noir"] .partition-kind,
+[data-surface="noir"] .summary-val--solar,
+[data-surface="noir"] .sn-pulse-highlight,
+[class*="triband-slab"] [class*="total"],
+[class*="summary-slab"] [class*="total"],
+[class*="settlement-slab"] [class*="total"],
+.settlement-total-value,
+.settlement-total-v,
+.settlement-total-v .num-sign,
+.summary-val--solar,
+.rem-id,
+.partition-kind,
+#summaryUrgentCount,
+.triband-summary span[style],
+.summary-slab .badge-urgent,
+.urgent-pill {
+  color: #FFFFFF !important;
+}
+
+.restock-btn,
+.sn-stamp.stamp-p1,
+.sn-edge-tag-ink,
+.chip-urgent,
+.status-urgent,
+.urgent-count,
+.badge-solar {
+  background: #1D1D1F !important;
+  color: #FFFFFF !important;
+  border-color: transparent !important;
+}
+
+[data-surface="noir"] .chip-urgent,
+[data-surface="noir"] .status-urgent,
+[data-surface="noir"] .urgent-count,
+.triband-slab span:not([class*="muted"]):not([class*="label"]) {
+  color: #FFFFFF;
+}
+
+.meta-sep {
+  color: #6E6E73 !important;
+}
+
+.sn-vertical-rl,
+[class*="vertical-tag"],
+[class*="edge-tag"],
+[class*="hero-tag"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  min-height: 28px !important;
+  border-radius: 9999px !important;
+  background: #F5F5F7 !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  letter-spacing: 0.02em !important;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+}
+
+[class*="price-strip"],
+[class*="photo-price"],
+[class*="edge-price"] {
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  width: auto !important;
+  height: auto !important;
+  top: 12px !important;
+  left: 12px !important;
+  right: auto !important;
+  bottom: auto !important;
+  border-radius: 9999px !important;
+  background: rgba(255, 255, 255, 0.94) !important;
+  color: #1D1D1F !important;
+  border: none !important;
+  padding: 4px 12px !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.01em !important;
+}
+
+[class*="edition-stamp"],
+[class*="hero-edition"],
+.hero-meta-vertical {
+  position: static !important;
+  writing-mode: horizontal-tb !important;
+  transform: none !important;
+  margin-bottom: 12px !important;
+  display: inline-block !important;
+}
+
+[class*="solar-o"],
+.hero-spine,
+[class*="ring-decor"],
+[class*="decor-ring"],
+[class*="giant-ring"],
+[class*="hero-ring"],
+[class*="plate-ring"],
+[class*="bg-ring"],
+[class*="specimen-ring"],
+.sn-ring,
+.solar-ring,
+.ring-motif,
+.rings-backdrop {
+  display: none !important;
+}
+
+[data-surface="solar"],
+[data-surface="stone"] {
+  --surface-bg: #F5F5F7 !important;
+  --surface-fg: #1D1D1F !important;
+  --surface-muted: #6E6E73 !important;
+  --surface-border: #E8E8EC !important;
+  background-color: #F5F5F7 !important;
+  color: #1D1D1F !important;
+}
+
+.btn,
+[class*="btn-"],
+button[type="submit"] {
+  border-radius: 9999px;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+select,
+textarea {
+  border-radius: 12px;
+  border-color: #E8E8EC;
+  background-color: #F5F5F7;
+  color: #1D1D1F;
+}
+
+[data-surface="noir"] input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+[data-surface="noir"] select,
+[data-surface="noir"] textarea,
+.triband-slab input,
+.triband-slab select,
+.triband-slab textarea {
+  background-color: #2C2C2E;
+  border-color: #3A3A3C;
+  color: #FFFFFF;
+}
+
+img {
+  border-radius: 16px;
 }

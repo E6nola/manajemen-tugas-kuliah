@@ -588,7 +588,7 @@ function renderCourseChart() {
   );
 
   if (entries.length === 0) {
-    container.innerHTML = '<p style="margin:0;color:#636560;font-size:0.9375rem;">Belum ada data mata kuliah untuk divisualisasikan.</p>';
+    container.innerHTML = '<p style="margin:0;color:#6E6E73;font-size:0.9375rem;">Belum ada data mata kuliah untuk divisualisasikan.</p>';
     if (fallbackBody) {
       fallbackBody.innerHTML = '<tr><td colspan="4">Belum ada data mata kuliah.</td></tr>';
     }
@@ -607,9 +607,9 @@ function renderCourseChart() {
         <div class="course-bar-row">
           <div class="course-bar-row__name">${escapeHTML(course)}</div>
           <svg class="course-bar-row__svg" viewBox="0 0 100 14" preserveAspectRatio="none" role="img" aria-label="${escapeHTML(course)}: ${counts.active} aktif, ${counts.done} selesai">
-            <rect x="0" y="0" width="100" height="14" fill="#DFE1DD"/>
-            ${counts.active > 0 ? `<rect x="0" y="0" width="${activePct}" height="14" fill="#F8D028"/>` : ''}
-            ${counts.done > 0 ? `<rect x="${activeX}" y="0" width="${donePct}" height="14" fill="#0A0A0A"/>` : ''}
+            <rect x="0" y="0" width="100" height="14" fill="#EFEFF2"/>
+            ${counts.active > 0 ? `<rect x="0" y="0" width="${activePct}" height="14" fill="#1D1D1F"/>` : ''}
+            ${counts.done > 0 ? `<rect x="${activeX}" y="0" width="${donePct}" height="14" fill="#1D1D1F"/>` : ''}
           </svg>
           <div class="course-bar-row__count tabular">${counts.active}A / ${counts.done}S</div>
         </div>

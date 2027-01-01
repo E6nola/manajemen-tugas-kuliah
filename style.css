@@ -1,27 +1,22 @@
-/* ==========================================================================
-   SOLAR NOIR v1.0 - PHP Native & MySQL Views Stylesheet
-   Shared by index.php, dashboard.php, tambah_tugas.php, edit_tugas.php
-   ========================================================================== */
-
 :root {
-  --sn-solar: #F8D028;
-  --sn-solar-ring: #F8B828;
+  --sn-solar: #1D1D1F;
+  --sn-solar-ring: #EAEAEF;
   --sn-white: #FFFFFF;
-  --sn-ink: #0A0A0A;
-  --sn-stone: #DFE1DD;
-  --sn-stone-soft: #ECEEE9;
-  --sn-hairline: #C6C8C2;
-  --sn-muted: #636560;
-  --sn-dark-surface: #141414;
-  --sn-dark-border: #262626;
-  --sn-dark-muted: #9A9C96;
-  --sn-destructive-light: #C81E1E;
+  --sn-ink: #1D1D1F;
+  --sn-stone: #EFEFF2;
+  --sn-stone-soft: #F5F5F7;
+  --sn-hairline: #E8E8EC;
+  --sn-muted: #6E6E73;
+  --sn-dark-surface: #2C2C2E;
+  --sn-dark-border: #3A3A3C;
+  --sn-dark-muted: #A1A1A6;
+  --sn-destructive-light: #D92D20;
   --sn-destructive-noir: #F87171;
 
-  --font-display: "Bodoni Moda", "Didot", "Bodoni MT", Georgia, serif;
-  --font-ui: "Jost", "Futura", system-ui, -apple-system, sans-serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-ui: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
-  --radius-sharp: 0px;
+  Npx;
   --radius-modal: 16px;
   --radius-sheet-top: 24px 24px 0 0;
   --radius-pill: 9999px;
@@ -59,8 +54,8 @@ body {
 }
 
 ::selection {
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
 }
 
 :focus-visible {
@@ -99,9 +94,6 @@ textarea {
   color: inherit;
 }
 
-/* ==========================================================================
-   SHARED HEADER & WORDMARK
-   ========================================================================== */
 .header {
   position: sticky;
   top: 0;
@@ -140,9 +132,10 @@ textarea {
   height: 0.68em;
   margin: 0 0.04em;
   border-radius: var(--radius-pill);
-  background-color: var(--sn-solar);
+  background-color: #1D1D1F;
   vertical-align: 0.02em;
-}
+
+  color: #FFFFFF;}
 
 .header-meta {
   display: flex;
@@ -160,7 +153,7 @@ textarea {
   padding: 0 var(--space-2) 0 0;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   color: var(--sn-ink);
   text-decoration: none;
@@ -170,9 +163,6 @@ textarea {
   text-decoration: underline;
 }
 
-/* ==========================================================================
-   BUTTONS (Flat 0px Sharp, Zero Shadow, Tactile Press)
-   ========================================================================== */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -180,11 +170,11 @@ textarea {
   gap: var(--space-1);
   min-height: 44px;
   padding: 0 var(--space-3);
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   border: 1px solid transparent;
   font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
   text-decoration: none;
   transition: background-color 140ms var(--ease-editorial),
@@ -197,13 +187,14 @@ textarea {
 }
 
 .btn.primary {
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
 }
 
 .btn.primary:hover {
-  background-color: var(--sn-solar-ring);
-}
+  background-color: #1D1D1F;
+
+  color: #FFFFFF;}
 
 .btn.secondary {
   background-color: var(--sn-ink);
@@ -229,9 +220,6 @@ textarea {
   min-height: 56px;
 }
 
-/* ==========================================================================
-   ARCHITECTURAL UNDERLINE FORM INPUTS
-   ========================================================================== */
 .field {
   display: flex;
   flex-direction: column;
@@ -258,7 +246,7 @@ select {
   background-color: transparent;
   border: none;
   border-bottom: 1px solid var(--sn-hairline);
-  border-radius: var(--radius-sharp);
+  border-radius: 16px;
   font-size: 1rem;
   color: var(--sn-ink);
   transition: border-color 140ms var(--ease-editorial);
@@ -278,11 +266,10 @@ textarea {
   line-height: 1.5;
 }
 
-/* Alerts */
 .alert {
   padding: var(--space-2);
   margin-bottom: var(--space-3);
-  border: 1px solid var(--sn-ink);
+  border: 1px solid #E8E8EC;
   border-radius: var(--radius-sharp);
   font-size: 0.9375rem;
 }
@@ -294,14 +281,11 @@ textarea {
 }
 
 .alert--success {
-  border-color: var(--sn-ink);
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  border-color: #E8E8EC;
+  background-color: #1D1D1F;
+  color: #FFFFFF;
 }
 
-/* ==========================================================================
-   SPLIT EDITORIAL AUTH (index.php: 38.2% Solar Left : 61.8% White Right)
-   ========================================================================== */
 .auth-split {
   min-height: 100vh;
   display: grid;
@@ -311,8 +295,8 @@ textarea {
 .auth-manifesto {
   position: relative;
   overflow: hidden;
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #1D1D1F;
+  color: #FFFFFF;
   padding: var(--space-6) var(--space-4);
   display: flex;
   flex-direction: column;
@@ -333,8 +317,9 @@ textarea {
   width: 180px;
   height: 180px;
   border-radius: var(--radius-pill);
-  border: 36px solid var(--sn-solar-ring);
-}
+  border: 36px solid #E8E8EC;
+
+  display: none;}
 
 .auth-manifesto__copy {
   position: relative;
@@ -384,7 +369,7 @@ textarea {
 .auth-panel {
   min-width: 0;
   padding-top: var(--space-3);
-  border-top: 1px solid var(--sn-ink);
+  border-top: 1px solid #E8E8EC;
 }
 
 .auth-panel h2 {
@@ -395,9 +380,6 @@ textarea {
   line-height: 1.15;
 }
 
-/* ==========================================================================
-   DASHBOARD BROADSHEET (dashboard.php)
-   ========================================================================== */
 .container {
   max-width: 1200px;
   margin: 0 auto;
@@ -411,7 +393,7 @@ textarea {
   flex-wrap: wrap;
   gap: var(--space-3);
   padding-bottom: var(--space-3);
-  border-bottom: 1px solid var(--sn-ink);
+  border-bottom: 1px solid #E8E8EC;
 }
 
 .dashboard-head h1 {
@@ -498,8 +480,9 @@ textarea {
 }
 
 .php-tape__pending {
-  background-color: var(--sn-solar);
-}
+  background-color: #D2D2D7;
+
+  color: #1D1D1F;}
 
 .section-title {
   margin: var(--space-4) 0 var(--space-2);
@@ -533,7 +516,7 @@ textarea {
   letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--sn-muted);
-  border-bottom: 1px solid var(--sn-ink);
+  border-bottom: 1px solid #E8E8EC;
 }
 
 .table tbody tr:hover {
@@ -554,10 +537,10 @@ textarea {
 .badge {
   display: inline-block;
   padding: 4px 10px;
-  border-radius: var(--radius-sharp);
+  border-radius: 9999px;
   font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.01em;
   text-transform: uppercase;
 }
 
@@ -567,8 +550,8 @@ textarea {
 }
 
 .badge.warning {
-  background-color: var(--sn-solar);
-  color: var(--sn-ink);
+  background-color: #D2D2D7;
+  color: #1D1D1F;
 }
 
 .action-links {
@@ -608,9 +591,6 @@ textarea {
   color: var(--sn-muted);
 }
 
-/* ==========================================================================
-   FORM SHEET (tambah_tugas.php & edit_tugas.php)
-   ========================================================================== */
 .page-center {
   max-width: 680px;
   margin: var(--space-4) auto;
@@ -619,7 +599,7 @@ textarea {
 
 .form-sheet {
   padding-top: var(--space-3);
-  border-top: 1px solid var(--sn-ink);
+  border-top: 1px solid #E8E8EC;
 }
 
 .form-sheet h1 {
@@ -635,9 +615,6 @@ textarea {
   color: var(--sn-muted);
 }
 
-/* ==========================================================================
-   DETAIL MODAL (dashboard.php - 16px Modal Radius on Noir Ink)
-   ========================================================================== */
 .modal {
   position: fixed;
   inset: 0;
@@ -668,7 +645,7 @@ textarea {
 }
 
 .modal-content :focus-visible {
-  outline-color: var(--sn-solar);
+  outline-color: #1D1D1F;
 }
 
 .modal-content h2 {
@@ -694,7 +671,7 @@ textarea {
 }
 
 .modal-meta__status {
-  color: var(--sn-solar);
+  color: #1D1D1F;
 }
 
 .modal-desc {
@@ -725,11 +702,10 @@ textarea {
 }
 
 .close:hover {
-  border-color: var(--sn-solar);
-  color: var(--sn-solar);
+  border-color: #E8E8EC;
+  color: #1D1D1F;
 }
 
-/* Footer */
 .app-footer {
   max-width: 1200px;
   margin: var(--space-6) auto 0;
@@ -739,9 +715,7 @@ textarea {
   color: var(--sn-muted);
 }
 
-/* Responsive */
-@media (max-width: 900px) {
-  .auth-split {
+@media (max-width: 900px) {.auth-split {
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -770,8 +744,7 @@ textarea {
   }
 }
 
-@media (max-width: 480px) {
-  .header__inner,
+@media (max-width: 480px) {.header__inner,
   .container,
   .page-center,
   .app-footer {
@@ -780,8 +753,7 @@ textarea {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
+@media (prefers-reduced-motion: reduce) {*,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
